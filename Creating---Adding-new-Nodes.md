@@ -16,6 +16,7 @@ These are the methods you will need to work with to implement a new node:
 
 ### 1) constructor
 **No arguments**. Here the node will declare it's UI and hook up to any events on it to collect the information it will need.
+Here you will add properties what will be either internal properties only used by the node, input or output properties.
 
 ### 2) writeScript
 Implement the method `override writeScript(script: Script): string` which will be in charge of "writing" the tsl code for this node. Pulling the data it needs from it's previously collected UI data.
