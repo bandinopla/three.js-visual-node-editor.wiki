@@ -18,12 +18,15 @@ These are the methods you will need to work with to implement a new node:
 **No arguments**. Here the node will declare it's UI and hook up to any events on it to collect the information it will need.
 Here you will add properties what will be either internal properties only used by the node, input or output properties.
 
-### 2) writeScript
+### 2) update()
+When the UI of the node changes, it must call the `.update()` method of the node. From any `LayoutElement` you can reach the top-most node calling `node.root` which will respond the last element with no parent. 
+
+### 3) writeScript
 Implement the method `override writeScript(script: Script): string` which will be in charge of "writing" the tsl code for this node. Pulling the data it needs from it's previously collected UI data.
 
-### 3) serialize
+### 4) serialize
 When saving the output file, each node will be asked to provide their "state data" to be able to later restore it when provided back.
 
-### 4) unserialize
+### 5) unserialize
 An object that was previously returned by `serialize` will be provided so the node can restore it's state to represent that data.
 
